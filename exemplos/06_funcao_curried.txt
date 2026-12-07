@@ -1,0 +1,1 @@
+let adiciona = \x : Int -> \l : [Int] -> cons x l in adiciona 1 (adiciona 2 nil [Int])

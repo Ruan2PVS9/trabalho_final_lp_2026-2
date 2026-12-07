@@ -116,7 +116,7 @@ lexer (']':cs) = TokCloseBr : lexer cs
 lexer (c:cs) | isSpace c = lexer cs
              | isDigit c = lexNum (c:cs)
              | isAlpha c = lexKW (c:cs)
-             | otherwise = error ("Erro lexico: caracter invalido '" ++ [c] ++ "'")
+             | otherwise = errorWithoutStackTrace ("Erro lexico: caracter invalido '" ++ [c] ++ "'")
 
 lexNum :: String -> [Token]
 lexNum cs = case span isDigit cs of

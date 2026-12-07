@@ -22,7 +22,8 @@ subst (Var y) x v
   | otherwise = Var y
 subst (App e1 e2) x v = App (subst e1 x v) (subst e2 x v)
 subst (Lam y t body) x v
-  | x == y    = Lam y t body        
+  | x == y    = Lam y t body        -- x foi "sombreado" pelo parâmetro: não substitui
+  | otherwise = Lam y t (subst body x v)
 subst (Let y e1 e2) x v
   | x == y    = Let y (subst e1 x v) e2 
   | otherwise = Let y (subst e1 x v) (subst e2 x v)
@@ -97,10 +98,10 @@ step (Cons e1 e2)                     = Cons (step e1) e2
 step (IsNil (Nil _))                  = Boolean True
 step (IsNil (Cons v vs)) | isValue (Cons v vs) = Boolean False
 step (IsNil e)                        = IsNil (step e)
-step (Head (Nil _))                   = error "Erro de execucao: head de lista vazia"
+step (Head (Nil _))                   = errorWithoutStackTrace "Erro de execucao: head de lista vazia"
 step (Head (Cons v vs)) | isValue (Cons v vs)  = v
 step (Head e)                         = Head (step e)
-step (Tail (Nil _))                   = error "Erro de execucao: tail de lista vazia"
+step (Tail (Nil _))                   = errorWithoutStackTrace "Erro de execucao: tail de lista vazia"
 step (Tail (Cons v vs)) | isValue (Cons v vs)  = vs
 step (Tail e)                         = Tail (step e)
 step e = e

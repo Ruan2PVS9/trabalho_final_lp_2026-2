@@ -98,6 +98,6 @@ Type : Int                            { TInt }
 
 {
 parseError :: [Token] -> a
-parseError [] = error "Erro sintatico: fim inesperado da entrada"
-parseError (t:_) = error ("Erro sintatico: token inesperado " ++ show t)
+parseError [] = errorWithoutStackTrace "Erro sintatico: fim inesperado da entrada"
+parseError (t:_) = errorWithoutStackTrace ("Erro sintatico: token inesperado " ++ show t)
 }

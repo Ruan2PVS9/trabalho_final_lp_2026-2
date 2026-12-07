@@ -1,0 +1,1 @@
+let vazia = \l : [Int] -> isnil l in if vazia (tail (cons 1 nil [Int])) then 100 else 0

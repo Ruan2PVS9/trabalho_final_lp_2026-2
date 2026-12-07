@@ -429,8 +429,8 @@ happySeq = happyDontSeq
 
 
 parseError :: [Token] -> a
-parseError [] = error "Erro sintatico: fim inesperado da entrada"
-parseError (t:_) = error ("Erro sintatico: token inesperado " ++ show t)
+parseError [] = errorWithoutStackTrace "Erro sintatico: fim inesperado da entrada"
+parseError (t:_) = errorWithoutStackTrace ("Erro sintatico: token inesperado " ++ show t)
 -- $Id: GenericTemplate.hs,v 1.26 2005/01/14 14:47:22 simonmar Exp $
 
 #if !defined(__GLASGOW_HASKELL__)

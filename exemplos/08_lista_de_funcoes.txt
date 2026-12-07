@@ -1,0 +1,1 @@
+let fs = cons (\x : Int -> x + 1) (cons (\x : Int -> x * 10) nil [(Int -> Int)]) in (head (tail fs)) ((head fs) 4)

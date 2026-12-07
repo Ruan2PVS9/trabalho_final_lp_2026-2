@@ -1,0 +1,1 @@
+let l = cons 10 (cons 20 (cons 30 nil [Int])) in head (tail l) + head l

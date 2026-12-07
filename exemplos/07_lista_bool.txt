@@ -1,0 +1,1 @@
+let flags = cons true (cons false nil [Bool]) in head flags && !(head (tail flags))
